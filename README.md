@@ -2,6 +2,7 @@
 
 [![GitHub Workflow Status][gha_badge]][gha_url]
 [![Maven Central Version][maven_img]][maven_url]
+[![klibs.io][klibs_img]][klibs_url]
 [![Kotlin release][kt_img]][kt_url]
 [![OpenJDK Version][java_img]][java_url]
 
@@ -110,6 +111,10 @@ Apache 2.0 — see [LICENSE](LICENSE) for details.
 [java_url]: https://www.azul.com/downloads/?version=java-25-lts&package=jdk#zulu
 
 [java_img]: https://img.shields.io/badge/OpenJDK-26-e76f00?logo=openjdk&logoColor=e76f00
+
+[klibs_url]: https://klibs.io/project/sureshg/kotlin-vipaccess
+
+[klibs_img]: https://img.shields.io/badge/klibs.io-kotlin--vipaccess-0ea5e9?style=flat&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iIzBlYTVlOSIgZD0iTTEyIDIgMiA3bDEwIDUgMTAtNS0xMC01WiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBlYTVlOSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Im0yIDEyIDEwIDUgMTAtNU0yIDE3bDEwIDUgMTAtNSIvPjwvc3ZnPg%3D%3D
 
 [kt_url]: https://github.com/JetBrains/kotlin/releases/latest
 
