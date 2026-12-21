@@ -22,6 +22,7 @@ import io.ktor.util.*
 import kotlin.io.encoding.Base64
 import kotlin.math.pow
 import kotlin.time.Clock
+import kotlinx.coroutines.*
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
 import nl.adaptivity.xmlutil.XmlDeclMode
@@ -281,6 +282,9 @@ public class VipAccess(
 
         response.bodyAsText().toTokenResult(token.advanced(1))
       } catch (e: Exception) {
+        if (e is CancellationException) {
+          currentCoroutineContext().ensureActive()
+        }
         log.error(e) { "Token check failed" }
         Failed(e.message ?: "Unknown error")
       }
@@ -306,6 +310,7 @@ public class VipAccess(
                 requireNotNull(token.counter)
                 generateHotp(token, token.counter) to generateHotp(token, token.counter + 1)
               }
+
               else ->
                   generateTotp(token, timestamp - token.period) to generateTotp(token, timestamp)
             }
@@ -324,6 +329,9 @@ public class VipAccess(
 
         response.bodyAsText().toTokenResult(token.advanced(2))
       } catch (e: Exception) {
+        if (e is CancellationException) {
+          currentCoroutineContext().ensureActive()
+        }
         log.error(e) { "Token sync failed" }
         Failed(e.message ?: "Unknown error")
       }
@@ -343,6 +351,7 @@ private fun String.toTokenResult(success: Token) =
       ["VIP Credential is working correctly", "VIP Credential is successfully synced"].any {
         it in this
       } -> Success(success)
+
       "VIP credential needs to be sync" in this -> NeedsSync
       else -> Failed("Unexpected response: $this")
     }
