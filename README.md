@@ -112,7 +112,7 @@ Apache 2.0 — see [LICENSE](LICENSE) for details.
 
 [java_url]: https://www.azul.com/downloads/?version=java-25-lts&package=jdk#zulu
 
-[java_img]: https://img.shields.io/badge/OpenJDK-26-e76f00?logo=openjdk&logoColor=e76f00
+[java_img]: https://img.shields.io/badge/OpenJDK-25-e76f00?logo=openjdk&logoColor=e76f00
 
 [klibs_url]: https://klibs.io/project/sureshg/kotlin-vipaccess
 
