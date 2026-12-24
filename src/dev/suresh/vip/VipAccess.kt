@@ -149,19 +149,19 @@ public class VipAccess(
       "Provisioning failed: ${res.Status.StatusMessage}"
     }
 
-    val secret = res.SecretContainer.Device.Secret
+    val (Id, Usage, Data) = res.SecretContainer.Device.Secret
     val iv = Base64.decode(res.SecretContainer.EncryptionMethod.IV)
-    val cipher = Base64.decode(secret.Data.Cipher)
-    val usage = secret.Usage
+    val cipher = Base64.decode(Data.Cipher)
+    val (AI, TimeStep, Counter) = Usage
 
-    val [_, algo, _, digitsStr] = usage.AI.type.split("-")
-    require(digitsStr.endsWith("DIGITS")) { "Unknown algorithm: ${usage.AI.type}" }
+    val [_, algo, _, digitsStr] = AI.type.split("-")
+    require(digitsStr.endsWith("DIGITS")) { "Unknown algorithm: ${AI.type}" }
 
     return Token(
-        id = secret.Id,
+        id = Id,
         secret = Base64.encode(decryptAes(cipher, iv)),
-        period = usage.TimeStep ?: 30,
-        counter = usage.Counter,
+        period = TimeStep ?: 30,
+        counter = Counter,
         algorithm = algo.lowercase(),
         digits = digitsStr.removeSuffix("DIGITS").toInt(),
     )

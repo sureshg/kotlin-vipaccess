@@ -78,7 +78,9 @@ Get the OTP URI and add it to your authenticator of choice:
 
 ```bash
 $ ./kotlin build                # Build all targets
-$ ./kotlin test                 # Run tests
+$ ./kotlin test --platform=jvm  # Run tests for JVM
+$ ./kotlin test                 # Run tests for all platforms
+
 $ ./kotlin publish mavenLocal   # Publish to local Maven repository
 ```
 
